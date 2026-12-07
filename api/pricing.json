@@ -1,0 +1,162 @@
+{
+  "meta": {
+    "provider": "Microsoft Azure",
+    "region": "East US (Linux VMs, PostgreSQL Flexible Server, pay-as-you-go list prices, USD)",
+    "currency": "USD",
+    "hours_per_month": 730,
+    "as_of": "2026-12-07",
+    "disclaimer": "Azure East US list prices (Linux, pay-as-you-go) compiled from Microsoft's published pages and public price trackers. Confirm in the Azure Pricing Calculator before budgeting."
+  },
+  "free_tier": {
+    "compute_hours": 750,
+    "database_hours": 750,
+    "storage_gb": 5,
+    "egress_gb": 100,
+    "serverless_requests": 1000000,
+    "serverless_gb_seconds": 400000
+  },
+  "compute": {
+    "B1s": {
+      "vcpu": 1,
+      "ram_gb": 1,
+      "on_demand_hourly": 0.0104,
+      "reserved_1yr_hourly": 0.0064,
+      "reserved_3yr_hourly": 0.0041,
+      "free_tier_eligible": true,
+      "best_for": "Tiny sites, tests and learning"
+    },
+    "B2s": {
+      "vcpu": 2,
+      "ram_gb": 4,
+      "on_demand_hourly": 0.0416,
+      "reserved_1yr_hourly": 0.0257,
+      "reserved_3yr_hourly": 0.0164,
+      "free_tier_eligible": false,
+      "best_for": "Small apps and dev/test servers"
+    },
+    "D2s_v5": {
+      "vcpu": 2,
+      "ram_gb": 8,
+      "on_demand_hourly": 0.096,
+      "reserved_1yr_hourly": 0.0592,
+      "reserved_3yr_hourly": 0.0379,
+      "free_tier_eligible": false,
+      "best_for": "Everyday business apps and APIs"
+    },
+    "D4s_v5": {
+      "vcpu": 4,
+      "ram_gb": 16,
+      "on_demand_hourly": 0.192,
+      "reserved_1yr_hourly": 0.1184,
+      "reserved_3yr_hourly": 0.0758,
+      "free_tier_eligible": false,
+      "best_for": "Busy web apps and mid-size services"
+    },
+    "D8s_v5": {
+      "vcpu": 8,
+      "ram_gb": 32,
+      "on_demand_hourly": 0.384,
+      "reserved_1yr_hourly": 0.2368,
+      "reserved_3yr_hourly": 0.1516,
+      "free_tier_eligible": false,
+      "best_for": "Heavy workloads with many users"
+    }
+  },
+  "database": {
+    "pg.B1ms": {
+      "on_demand_hourly": 0.017,
+      "reserved_1yr_hourly": 0.017,
+      "reserved_3yr_hourly": 0.017,
+      "free_tier_eligible": true,
+      "vcpu": 1,
+      "ram_gb": 2,
+      "best_for": "Dev, test and small apps"
+    },
+    "pg.B2s": {
+      "on_demand_hourly": 0.068,
+      "reserved_1yr_hourly": 0.068,
+      "reserved_3yr_hourly": 0.068,
+      "free_tier_eligible": false,
+      "vcpu": 2,
+      "ram_gb": 4,
+      "best_for": "Small production databases"
+    },
+    "pg.D2ds_v5": {
+      "on_demand_hourly": 0.178,
+      "reserved_1yr_hourly": 0.1068,
+      "reserved_3yr_hourly": 0.0712,
+      "free_tier_eligible": false,
+      "vcpu": 2,
+      "ram_gb": 8,
+      "best_for": "Production databases"
+    },
+    "pg.D4ds_v5": {
+      "on_demand_hourly": 0.356,
+      "reserved_1yr_hourly": 0.2137,
+      "reserved_3yr_hourly": 0.1425,
+      "free_tier_eligible": false,
+      "vcpu": 4,
+      "ram_gb": 16,
+      "best_for": "Busy production databases"
+    }
+  },
+  "storage": {
+    "tiers": [
+      {
+        "up_to_gb": 51200,
+        "per_gb": 0.0208
+      },
+      {
+        "up_to_gb": 512000,
+        "per_gb": 0.02
+      },
+      {
+        "up_to_gb": null,
+        "per_gb": 0.0191
+      }
+    ]
+  },
+  "egress": {
+    "tiers": [
+      {
+        "up_to_gb": 10000,
+        "per_gb": 0.087
+      },
+      {
+        "up_to_gb": 50000,
+        "per_gb": 0.083
+      },
+      {
+        "up_to_gb": 150000,
+        "per_gb": 0.07
+      },
+      {
+        "up_to_gb": null,
+        "per_gb": 0.05
+      }
+    ]
+  },
+  "serverless": {
+    "per_million_requests": 0.2,
+    "per_gb_second": 1.6e-05
+  },
+  "sources_and_confidence": {
+    "VERIFIED against Microsoft pages or multiple trackers": [
+      "B2s $0.0416/h, D2s_v5 $0.096/h, D4s_v5 $0.192/h, D8s_v5 $0.384/h (Linux, East US)",
+      "D2s_v5 reserved: 1-year $0.0592/h, 3-year $0.0379/h",
+      "Egress: first 100 GB/month free, then $0.087, $0.083, $0.07, $0.05 per GB (N. America/Europe; 1 TB = 1,000 GB)",
+      "PostgreSQL Flexible Server B1ms $0.017/h, B2s $0.068/h, D2ds_v5 $0.178/h; D2ds_v5 reserved about 40% (1-year) and 60% (3-year) off",
+      "Azure Functions Consumption: $0.20 per million executions, $0.000016 per GB-s, free 1M executions and 400,000 GB-s",
+      "Free account: 750 h B1s VM (12 months), 750 h PostgreSQL B1ms (12 months), 5 GB hot LRS blob (12 months)"
+    ],
+    "DERIVED or from a single third-party source (check these first)": [
+      "D4s_v5 and D8s_v5 reserved rates: D2s_v5 reserved rate scaled by vCPU count",
+      "B1s and B2s reserved rates: D-series discount ratios (38% / 60%) applied; B-series reservation rates not confirmed",
+      "B1s on-demand $0.0104/h: from a tracker's ~$8/month figure",
+      "pg.D4ds_v5: twice the D2ds_v5 rate (priced per vCore)",
+      "PostgreSQL burstable (B-series) has no reservation, so reserved = on-demand",
+      "Blob hot LRS: $0.0208/GB first 50 TB (2026 tracker); $0.02 next 450 TB and $0.0191 above 500 TB from an older source",
+      "Egress above 500 TB: Azure says contact sales; $0.05 is assumed"
+    ]
+  }
+}

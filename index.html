@@ -1,0 +1,178 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CloudCost Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f6f8fb;--glow:transparent;--card:#fff;--line:#e5e9f0;--ink:#0b1220;--mut:#516074;--field:#f6f8fb;--fl:#cfd6e0;--blue:#1558d6;--green:#0a7a43;--red:#d62839;--sky:#8fb4f5;--btn:#1558d6;--btnt:#fff;--hdr:#fff}
+[data-theme=dark]{color-scheme:dark;--bg:#070d1a;--glow:#12306b66;--card:#0f1a31;--line:#1e2d4d;--ink:#fff;--mut:#a9b8d6;--field:#0a1224;--fl:#2a3d66;--blue:#5aa9ff;--green:#3ddc97;--red:#ff6b7a;--sky:#a9d1ff;--btn:#5aa9ff;--btnt:#06101f;--hdr:#0b1325}
+*{box-sizing:border-box;margin:0}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);background:radial-gradient(900px 420px at 50% -60px,var(--glow),transparent),var(--bg);background-attachment:fixed;line-height:1.5;transition:background .3s,color .3s}
+.b{color:var(--blue)}.g{color:var(--green)}.r{color:var(--red)}.f{display:flex;align-items:center;gap:10px}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 40px;background:var(--hdr);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.logo{font-weight:800;font-size:18px;display:flex;gap:10px;align-items:center}header nav{display:flex;gap:26px;align-items:center;font-size:14px}header a{color:var(--ink);text-decoration:none}header a:hover{color:var(--blue)}
+button{font:inherit;cursor:pointer}.btn{background:var(--btn);color:var(--btnt);border:0;border-radius:10px;padding:9px 16px;font-weight:600;font-size:14px}
+.tg{background:var(--field);border:1px solid var(--fl);color:var(--ink);border-radius:99px;padding:7px 14px;font-size:13px}
+.layout{display:grid;grid-template-columns:390px 1fr;gap:24px;padding:28px 40px;max-width:1400px;margin:auto}
+@media(max-width:1000px){.layout{grid-template-columns:1fr;padding:18px}header{padding:12px 18px}header nav a{display:none}.side{position:static!important;max-height:none!important}}
+.c{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;transition:background .3s}
+.side{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto}
+h2{font-size:16px;margin-bottom:4px}h3{font-size:14px;margin:20px 0 8px;display:flex;justify-content:space-between;align-items:center}.sub{color:var(--mut);font-size:13px;margin-bottom:14px}
+label{display:block;font-size:12px;color:var(--mut);margin:12px 0 5px}
+.n,select,input[type=text]{background:var(--field);border:1px solid var(--fl);color:var(--ink);border-radius:8px;padding:7px 9px;font:inherit;width:100%}
+.f .n{width:84px;text-align:right}.u{font-size:12px;color:var(--mut);width:24px}select option{background:var(--card);color:var(--ink)}
+input[type=range]{flex:1;accent-color:var(--blue);cursor:grab;height:6px;min-width:0}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.row{border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px;background:var(--field)}
+.two{display:grid;grid-template-columns:1fr 78px;gap:8px}.mini{background:none;border:1px dashed var(--fl);color:var(--blue);border-radius:8px;padding:2px 10px;font-size:12px}.x{background:none;border:0;color:var(--red);font-size:12px;float:right}
+.sw{width:44px;height:24px;border-radius:12px;background:var(--fl);border:0;position:relative;flex:none}.sw:after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .2s}.sw[aria-checked=true]{background:var(--green)}.sw[aria-checked=true]:after{left:23px}
+.pr{opacity:.55;pointer-events:none}.pr.on{opacity:1;pointer-events:auto}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}.k{font-size:13px;color:var(--mut)}.k b{display:block;font-size:30px;font-weight:800;margin:3px 0}
+.alert{border-radius:14px;padding:13px 18px;font-weight:600;border:1px solid var(--c);color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--card))}
+.stack{display:grid;gap:20px;align-content:start;min-width:0}.g2{display:grid;grid-template-columns:1fr 1.3fr;gap:20px}@media(max-width:760px){.g2{grid-template-columns:1fr}}
+.legend{font-size:13.5px}.legend div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line)}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:16px}.plan{border:1px solid var(--line);border-radius:14px;padding:14px;position:relative}.plan.best{border-color:var(--green)}
+.plan b{font-size:24px;font-weight:800;display:block}.plan p{font-size:12.5px;color:var(--mut)}.tag{position:absolute;top:-10px;right:12px;background:var(--green);color:var(--card);font-size:11px;font-weight:700;padding:2px 9px;border-radius:99px}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:640px}th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;font-size:13px}th{color:var(--mut);font-weight:600}.nr{text-align:right!important;font-variant-numeric:tabular-nums}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px}
+ul{list-style:none;padding:0}li{padding:9px 0 9px 22px;border-bottom:1px solid var(--line);font-size:14px;position:relative}li:before{content:"";position:absolute;left:3px;top:16px;width:9px;height:9px;border-radius:50%;background:var(--c)}
+.tab{background:var(--field);border:1px solid var(--fl);color:var(--ink);border-radius:99px;padding:7px 16px;font-size:13px}.tab.on{background:var(--btn);color:var(--btnt);border-color:var(--btn);font-weight:600}
+.free{background:color-mix(in srgb,var(--green) 18%,transparent);color:var(--green);font-size:11px;padding:1px 8px;border-radius:99px;margin-left:8px;font-weight:700}.sm{font-size:11.5px;color:var(--mut)}
+footer{text-align:center;color:var(--mut);font-size:12.5px;padding:0 20px 36px}
+</style></head><body><div id="root"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.24.7/babel.min.js"></script>
+<script type="text/babel">
+const {useState,useEffect,useRef}=React;
+const V={blue:'var(--blue)',green:'var(--green)',red:'var(--red)',sky:'var(--sky)',line:'var(--line)',mut:'var(--mut)',ink:'var(--ink)',card:'var(--card)'};
+const CAT={Compute:V.blue,Database:V.sky,Storage:V.green,Networking:V.red};
+const fmt=n=>'$'+(n||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const PLAN={'On-demand (free tier applied)':['On-demand','Pay by the hour. No commitment.',V.red],'Reserved 1-year':['Reserved 1-year','12-month commitment, lower hourly price.',V.blue],'Reserved 3-year':['Reserved 3-year','36-month commitment, deepest discount.',V.green]};
+const DEF={project:'Customer Portal',monthly_budget:400,servers:[{instance_type:'B1s',count:1,hours_per_instance:730},{instance_type:'B2s',count:2,hours_per_instance:730},{instance_type:'D2s_v5',count:1,hours_per_instance:730}],databases:[{instance_type:'pg.B1ms',count:1,hours_per_instance:730},{instance_type:'pg.B2s',count:1,hours_per_instance:730}],storage_gb:800,egress_gb:1500,serverless:{requests_per_month:20000000,avg_duration_ms:120,memory_mb:512}};
+const DEFCP={enabled:false,server_hourly:0.096,db_hourly:0.178,storage_per_gb:0.0208,egress_per_gb:0.087};
+
+function initTheme(){let s=null;try{s=localStorage.getItem('theme')}catch(e){}return s||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}
+function useCount(t){const [v,setV]=useState(t),f=useRef(t);useEffect(()=>{const s=f.current,t0=performance.now();let id;const st=n=>{const p=Math.min(1,(n-t0)/600),e=1-Math.pow(1-p,3);f.current=s+(t-s)*e;setV(f.current);if(p<1)id=requestAnimationFrame(st)};id=requestAnimationFrame(st);return()=>cancelAnimationFrame(id)},[t]);return v}
+
+function Slide({label,value,onChange,max,step=1,unit}){return <><label>{label}</label><div className="f">
+ <input type="range" min="0" max={max} step={step} value={Math.min(value,max)} onChange={e=>onChange(+e.target.value)} aria-label={label+' slider'}/>
+ <input className="n" type="number" min="0" value={value} onChange={e=>onChange(Math.max(0,+e.target.value||0))} aria-label={label}/><span className="u">{unit}</span></div></>}
+function Price({label,k,cp,set}){return <><label>{label}</label><input className="n" type="number" min="0" step="0.0001" value={cp[k]} onChange={e=>set({...cp,[k]:Math.max(0,+e.target.value||0)})} aria-label={label}/></>}
+
+function Rows({title,items,types,onChange,max}){const set=(i,k,v)=>onChange(items.map((x,j)=>j===i?{...x,[k]:v}:x));
+ return <div><h3>{title}<button className="mini" onClick={()=>onChange([...items,{instance_type:types[0],count:1,hours_per_instance:max}])}>+ Add</button></h3>
+ {items.map((it,i)=><div className="row" key={i}><button className="x" onClick={()=>onChange(items.filter((_,j)=>j!==i))}>Remove</button>
+  <div className="two"><div><label style={{marginTop:0}}>Type</label><select value={it.instance_type} onChange={e=>set(i,'instance_type',e.target.value)} aria-label="Type">{types.map(t=><option key={t}>{t}</option>)}</select></div>
+  <div><label style={{marginTop:0}}>Count</label><input className="n" style={{width:'100%'}} type="number" min="0" value={it.count} onChange={e=>set(i,'count',Math.max(0,+e.target.value||0))} aria-label="Count"/></div></div>
+  <Slide label="Hours per month" value={it.hours_per_instance} max={max} unit="h" onChange={v=>set(i,'hours_per_instance',Math.min(v,max))}/></div>)}</div>}
+
+function Donut({data,total}){const R=60,CI=2*Math.PI*R;let off=0,shown=useCount(total);
+ return <svg viewBox="0 0 150 150" width="160" role="img" aria-label="Donut chart of cost by service"><g transform="rotate(-90 75 75)" fill="none" strokeWidth="22"><circle cx="75" cy="75" r={R} stroke={V.line}/>
+ {data.map(d=>{const len=total?d.value/total*CI:0,el=<circle key={d.name} cx="75" cy="75" r={R} stroke={d.color} strokeDasharray={`${Math.max(len-2,0)} ${CI}`} strokeDashoffset={-off} style={{transition:'all .6s'}}/>;off+=len;return el})}</g>
+ <text x="75" y="72" textAnchor="middle" fontSize="9" fill={V.mut}>per month</text><text x="75" y="89" textAnchor="middle" fontSize="15" fontWeight="800" fill={V.ink}>{fmt(shown)}</text></svg>}
+
+function Lines({series,xFmt,xLabel,h=250}){const W=640,P={l:58,r:16,t:12,b:36},[hv,setHv]=useState(null);
+ const xs=series[0].points.map(p=>p[0]),x0=xs[0],x1=xs[xs.length-1],ym=Math.max(1,...series.flatMap(s=>s.points.map(p=>p[1])))*1.1;
+ const X=x=>P.l+(x-x0)/((x1-x0)||1)*(W-P.l-P.r),Y=y=>h-P.b-y/ym*(h-P.t-P.b),d=s=>s.points.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join(' ');
+ const mv=e=>{const b=e.currentTarget.getBoundingClientRect(),x=(e.clientX-b.left)/b.width*W;let bi=0,bd=1e9;xs.forEach((v,i)=>{const q=Math.abs(X(v)-x);if(q<bd){bd=q;bi=i}});setHv(bi)};
+ const hx=hv!==null?X(xs[hv]):0,tx=Math.min(Math.max(hx-85,P.l),W-190);
+ return <svg viewBox={`0 0 ${W} ${h}`} width="100%" onMouseMove={mv} onMouseLeave={()=>setHv(null)} role="img" aria-label="Line chart">
+ <defs>{series.map(s=><linearGradient key={s.id} id={'g'+s.id} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={s.color} stopOpacity=".25"/><stop offset="1" stopColor={s.color} stopOpacity="0"/></linearGradient>)}</defs>
+ {[0,.25,.5,.75,1].map(t=><g key={t}><line x1={P.l} x2={W-P.r} y1={Y(ym/1.1*t)} y2={Y(ym/1.1*t)} stroke={V.line}/><text x={P.l-8} y={Y(ym/1.1*t)+4} textAnchor="end" fill={V.mut} fontSize="11">{fmt(ym/1.1*t).replace('.00','')}</text></g>)}
+ {xs.filter((_,i)=>i%Math.ceil(xs.length/7)===0).map(v=><text key={v} x={X(v)} y={h-18} textAnchor="middle" fill={V.mut} fontSize="11">{xFmt(v)}</text>)}
+ <text x={(W+P.l)/2} y={h-3} textAnchor="middle" fill={V.mut} fontSize="11">{xLabel}</text>
+ {series.map(s=><g key={s.id}><path d={d(s)+` L${X(x1)} ${Y(0)} L${X(x0)} ${Y(0)}Z`} fill={`url(#g${s.id})`}/><path d={d(s)} fill="none" stroke={s.color} strokeWidth="3" strokeLinejoin="round" strokeDasharray={s.dash||''}/></g>)}
+ {hv!==null&&<g><line x1={hx} x2={hx} y1={P.t} y2={h-P.b} stroke={V.mut} opacity=".5"/>{series.map(s=><circle key={s.id} cx={hx} cy={Y(s.points[hv][1])} r="5" fill={s.color} stroke={V.card} strokeWidth="2"/>)}
+ <rect x={tx} y={P.t} width="176" height={24+series.length*18} rx="10" fill={V.card} stroke={V.line}/><text x={tx+10} y={P.t+17} fill={V.ink} fontSize="11.5" fontWeight="600">{xFmt(xs[hv])}</text>
+ {series.map((s,i)=><text key={s.id} x={tx+10} y={P.t+36+i*18} fill={s.color} fontSize="11.5">{s.name}: {fmt(s.points[hv][1])}</text>)}</g>}</svg>}
+
+function pdf(r){
+ const {jsPDF}=window.jspdf,d=new jsPDF({unit:'pt',format:'a4'}),W=d.internal.pageSize.getWidth(),M=40,L=s=>String(s).replace(/[^\x00-\xFF]/g,'-');
+ const K={blue:[21,88,214],green:[10,122,67],red:[214,40,57],ink:[11,18,32],mut:[81,96,116]},plan=k=>PLAN[k][0];
+ d.setFillColor(...K.blue);d.rect(0,0,W,92,'F');d.setTextColor(255,255,255);d.setFont('helvetica','bold');d.setFontSize(22);d.text('Cloud Budget Report',M,44);
+ d.setFont('helvetica','normal');d.setFontSize(11);d.text(L(r.project)+'   |   '+new Date().toLocaleDateString('en-US',{dateStyle:'long'}),M,68);
+ d.setTextColor(...K.mut);d.setFontSize(11);d.text('Estimated monthly cost',M,130);
+ d.setTextColor(...K.blue);d.setFont('helvetica','bold');d.setFontSize(34);d.text(fmt(r.total),M,166);
+ d.setFont('helvetica','normal');d.setFontSize(11);d.setTextColor(...K.mut);d.text(fmt(r.total*12)+' per year on-demand',M,186);
+ const best=Math.min(...Object.values(r.scenarios));let x=W-M-250;
+ [['Free tier saves',fmt(r.free_tier_value),K.green],['Best plan saves',fmt(r.total-best),K.green]].forEach(([a,b,c],i)=>{d.setTextColor(...K.mut);d.setFontSize(10);d.text(a,x+i*130,128);d.setTextColor(...c);d.setFont('helvetica','bold');d.setFontSize(18);d.text(b,x+i*130,150);d.setFont('helvetica','normal')});
+ if(r.budget){const p=r.total/r.budget*100,c=p>=80?K.red:p>=50?K.blue:K.green;d.setTextColor(...c);d.setFont('helvetica','bold');d.setFontSize(12);d.text(p.toFixed(0)+'% of your '+fmt(r.budget)+' budget used',W-M-250,180);d.setFont('helvetica','normal')}
+ d.setTextColor(...K.ink);d.setFont('helvetica','bold');d.setFontSize(14);d.text('How each price was calculated',M,222);
+ d.autoTable({startY:232,margin:{left:M,right:M},theme:'striped',headStyles:{fillColor:K.blue},styles:{fontSize:9.5,cellPadding:6},
+  head:[['Item','Used','Free','Billed','Calculation','Cost']],
+  body:r.lines.map(l=>[L(l.item),l.gross.toLocaleString()+' '+l.unit,l.free.toLocaleString(),l.billed.toLocaleString(),L(l.how),fmt(l.cost)]),
+  foot:[['Total per month','','','','',fmt(r.total)]],footStyles:{fillColor:[240,244,250],textColor:K.ink,fontStyle:'bold'},
+  columnStyles:{1:{halign:'right'},2:{halign:'right'},3:{halign:'right'},5:{halign:'right',fontStyle:'bold'}},
+  didParseCell:h=>{if(h.section==='body'){if(h.column.index===5){const l=r.lines[h.row.index];h.cell.styles.textColor=l.cost===0?K.green:l.cost/(r.total||1)>=.35?K.red:K.blue}if(h.column.index===2&&r.lines[h.row.index].free>0)h.cell.styles.textColor=K.green}}});
+ let y=d.lastAutoTable.finalY+8;d.setFontSize(8.5);d.setFont('helvetica','normal');d.setTextColor(...K.mut);d.text('Green = free   Blue = normal cost   Red = over a third of the bill.   billed = used - free;  cost = billed x rate.',M,y+8);
+ y+=34;d.setTextColor(...K.ink);d.setFont('helvetica','bold');d.setFontSize(14);d.text('Pricing plans compared',M,y);
+ d.autoTable({startY:y+10,margin:{left:M,right:M},theme:'striped',headStyles:{fillColor:K.blue},styles:{fontSize:10,cellPadding:6},head:[['Plan','Per month','Per year','Saving per month']],
+  body:Object.entries(r.scenarios).map(([k,v])=>[plan(k)+(v===best?'  (best value)':''),fmt(v),fmt(v*12),r.total-v>0.005?fmt(r.total-v):'Baseline']),
+  columnStyles:{1:{halign:'right'},2:{halign:'right'},3:{halign:'right'}},
+  didParseCell:h=>{if(h.section==='body'){const v=Object.values(r.scenarios)[h.row.index];if(h.column.index===1)h.cell.styles.textColor=v===best?K.green:h.row.index===0?K.red:K.blue;if(h.column.index===3&&r.total-v>0.005)h.cell.styles.textColor=K.green}}});
+ y=d.lastAutoTable.finalY+30;
+ const block=(title,items,color)=>{if(y>740){d.addPage();y=50}d.setTextColor(...K.ink);d.setFont('helvetica','bold');d.setFontSize(14);d.text(title,M,y);y+=18;d.setFont('helvetica','normal');d.setFontSize(10.5);
+  items.forEach(t=>{const ls=d.splitTextToSize(L(t),W-2*M-16);if(y+ls.length*14>800){d.addPage();y=50}d.setFillColor(...color);d.circle(M+3,y-3,3,'F');d.setTextColor(...K.ink);d.text(ls,M+14,y);y+=ls.length*14+6});y+=12};
+ block('Budget alerts',r.alerts.map(a=>a[1]),K.red);block('Recommendations',r.recommendations,K.green);
+ const n=d.getNumberOfPages();for(let i=1;i<=n;i++){d.setPage(i);d.setFontSize(8.5);d.setTextColor(...K.mut);d.text(L(r.disclaimer+' Rates as of '+r.as_of+'.'),M,825);d.text('Page '+i+' of '+n,W-M-45,825)}
+ d.save('cost_report_'+L(r.project).replace(/[^a-z0-9]+/gi,'_').toLowerCase()+'.pdf')}
+
+function Catalog({cat}){
+ const [tab,setTab]=useState('servers'),rows=cat[tab],hpm=cat.hours,tone=m=>m<50?V.green:m<150?V.blue:V.red;
+ return <div className="c" id="instances"><h2>Instance guide</h2><p className="sub">What each size is for and what it costs if it runs all month ({hpm} hours). Azure East US list prices.</p>
+ <div className="f" style={{marginBottom:12}}><button className={'tab'+(tab==='servers'?' on':'')} onClick={()=>setTab('servers')}>Virtual servers</button><button className={'tab'+(tab==='databases'?' on':'')} onClick={()=>setTab('databases')}>Databases</button></div>
+ <div className="tw"><table><thead><tr><th>Size</th><th>Power</th><th>Best for</th><th className="nr">Per hour</th><th className="nr">Per month</th><th className="nr">1-year reserved</th><th className="nr">3-year reserved</th></tr></thead><tbody>
+ {rows.map(x=>{const na=x.res1>=x.od,rc=(r)=>na?<span style={{color:V.mut}}>Not offered</span>:<><b className="g">{fmt(r*hpm)}</b><div className="sm">saves {Math.round((1-r/x.od)*100)}%</div></>;
+  return <tr key={x.name}><td><b>{x.name}</b>{x.free&&<span className="free">Free tier</span>}</td><td>{x.vcpu} vCPU, {x.ram} GB</td><td style={{color:V.mut}}>{x.best_for}</td>
+  <td className="nr">${x.od.toFixed(4)}</td><td className="nr" style={{color:tone(x.od*hpm),fontWeight:700}}>{fmt(x.od*hpm)}</td><td className="nr">{rc(x.res1)}</td><td className="nr">{rc(x.res3)}</td></tr>})}</tbody></table></div>
+ <p className="sub" style={{margin:'12px 0 0'}}>Monthly cost colour: <b className="g">green</b> under $50, <b className="b">blue</b> under $150, <b className="r">red</b> above. <span className="free" style={{marginLeft:0}}>Free tier</span> sizes get 750 free hours a month for the first 12 months of a new Azure account. Burstable database sizes cannot be reserved.</p></div>}
+
+function App(){
+ const [inp,setInp]=useState(DEF),[cp,setCp]=useState(DEFCP),[r,setR]=useState(null),[err,setErr]=useState(''),[opt,setOpt]=useState({servers:['B1s'],databases:['pg.B1ms'],hours:730});
+ const [theme,setTheme]=useState(initTheme);
+ useEffect(()=>{document.documentElement.dataset.theme=theme;try{localStorage.setItem('theme',theme)}catch(e){}},[theme]);
+ useEffect(()=>{fetch('/api/options').then(x=>x.json()).then(setOpt).catch(()=>setErr('Cannot reach the API. Run it locally with python local_server.py or deploy to Azure Static Web Apps.'))},[]);
+ useEffect(()=>{const t=setTimeout(()=>{fetch('/api/estimate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...inp,custom_prices:cp})}).then(async x=>{const j=await x.json();if(!x.ok)throw new Error(j.error);setR(j);setErr('')}).catch(e=>setErr(e.message))},250);return()=>clearTimeout(t)},[inp,cp]);
+ const up=(k,v)=>setInp({...inp,[k]:v}),sl=inp.serverless,total=useCount(r?r.total:0);
+ const pct=r&&r.budget?r.total/r.budget*100:0,bc=pct>=80?V.red:pct>=50?V.blue:V.green,best=r?Math.min(...Object.values(r.scenarios)):0,lv={CRITICAL:V.red,WARNING:V.red,INFO:V.blue,OK:V.green};
+ const dl=()=>{try{pdf(r)}catch(e){setErr('Could not create the PDF: '+e.message)}};
+ return <>
+ <header><div className="logo"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--blue)"/><path d="M8 17l4-4 3 3 5-6" stroke="var(--card)" strokeWidth="2.4" fill="none"/></svg>CloudCost Studio</div>
+ <nav><a href="#plans">Compare plans</a><a href="#table">Price table</a><a href="#instances">Instance guide</a><button className="tg" onClick={()=>setTheme(theme==='dark'?'light':'dark')} aria-label="Switch colour theme">{theme==='dark'?'Light mode':'Dark mode'}</button><button className="btn" disabled={!r} onClick={dl}>Download PDF report</button></nav></header>
+ <div className="layout">
+ <aside className="c side"><h2>Your plan</h2><p className="sub">Drag a slider or type an exact number.</p>
+  <label>Project name</label><input type="text" value={inp.project} onChange={e=>up('project',e.target.value)} aria-label="Project name"/>
+  <label>Monthly budget ($)</label><input className="n" style={{width:'100%'}} type="number" min="0" value={inp.monthly_budget} onChange={e=>up('monthly_budget',+e.target.value||0)} aria-label="Budget"/>
+  <Rows title="Servers" items={inp.servers} types={opt.servers} max={opt.hours} onChange={v=>up('servers',v)}/>
+  <Rows title="Databases" items={inp.databases} types={opt.databases} max={opt.hours} onChange={v=>up('databases',v)}/>
+  <h3>Storage and traffic</h3><Slide label="Storage" value={inp.storage_gb} max={20000} step={50} unit="GB" onChange={v=>up('storage_gb',v)}/><Slide label="Data sent to the internet" value={inp.egress_gb} max={60000} step={50} unit="GB" onChange={v=>up('egress_gb',v)}/>
+  <h3>Serverless comparison</h3><Slide label="Requests per month" value={sl.requests_per_month} max={200000000} step={1000000} unit="" onChange={v=>up('serverless',{...sl,requests_per_month:v})}/>
+  <div className="two" style={{gridTemplateColumns:'1fr 1fr'}}><div><label>Avg time (ms)</label><input className="n" style={{width:'100%'}} type="number" min="1" value={sl.avg_duration_ms} onChange={e=>up('serverless',{...sl,avg_duration_ms:Math.max(1,+e.target.value||1)})} aria-label="Average duration"/></div><div><label>Memory (MB)</label><input className="n" style={{width:'100%'}} type="number" min="128" step="128" value={sl.memory_mb} onChange={e=>up('serverless',{...sl,memory_mb:Math.max(128,+e.target.value||128)})} aria-label="Memory"/></div></div>
+  <div style={{marginTop:22,paddingTop:16,borderTop:'1px solid var(--line)'}}><div className="f" style={{justifyContent:'space-between'}}><b style={{fontSize:14}}>I know my provider's prices</b><button className="sw" role="switch" aria-checked={cp.enabled} aria-label="Use my own prices" onClick={()=>setCp({...cp,enabled:!cp.enabled})}/></div>
+  <p className="sub" style={{margin:'4px 0 0'}}>{cp.enabled?'Using your prices below.':'Off: sample prices are used.'}</p>
+  <div className={'pr'+(cp.enabled?' on':'')}><Price label="Per server hour ($, all servers)" k="server_hourly" cp={cp} set={setCp}/><Price label="Per database hour ($, all databases)" k="db_hourly" cp={cp} set={setCp}/><Price label="Per GB stored ($)" k="storage_per_gb" cp={cp} set={setCp}/><Price label="Per GB sent out ($)" k="egress_per_gb" cp={cp} set={setCp}/></div></div>
+ </aside>
+ <main className="stack">
+  {err&&<div className="alert" style={{'--c':V.red}} role="alert">{err}</div>}
+  {!r?<div className="c">Calculating…</div>:<>
+  {r.alerts.map((a,i)=><div key={i} className="alert" style={{'--c':lv[a[0]]}}>{a[1]}</div>)}
+  <div className="kpis"><div className="c k">Monthly estimate<b className="b">{fmt(total)}</b>{fmt(r.total*12)} a year</div>
+   <div className="c k">Budget used<b style={{color:bc}}>{r.budget?pct.toFixed(0)+'%':'-'}</b>{r.budget?`${fmt(Math.abs(r.budget-r.total))} ${r.total>r.budget?'over':'left'}`:'No budget set'}</div>
+   <div className="c k">Free tier saves<b className="g">{fmt(r.free_tier_value)}</b>every month</div><div className="c k">Best plan saves<b className="g">{fmt(r.total-best)}</b>a month vs on-demand</div></div>
+  <div className="g2"><div className="c"><h2>Where it goes</h2><p className="sub">Share of the monthly bill</p><div className="f" style={{gap:18,flexWrap:'wrap'}}><Donut total={r.total} data={Object.entries(r.by_category).map(([k,v])=>({name:k,value:v,color:CAT[k]}))}/>
+   <div className="legend" style={{flex:1,minWidth:150}}>{Object.entries(r.by_category).map(([k,v])=><div key={k}><span><i style={{background:CAT[k]}}/>{k}</span><b>{fmt(v)}</b></div>)}</div></div></div>
+   <div className="c" id="plans"><h2>Plans over 12 months</h2><p className="sub">Total spent after each month</p><Lines xLabel="Months" xFmt={v=>'Month '+v} series={Object.entries(r.scenarios).map(([k,v],i)=>({id:'p'+i,name:PLAN[k][0],color:PLAN[k][2],points:Array.from({length:13},(_,m)=>[m,v*m])}))}/></div></div>
+  <div className="plans" style={{marginTop:-4}}>{Object.entries(r.scenarios).map(([k,v])=>{const [n,desc,col]=PLAN[k],sv=r.total-v;return <div key={k} className={'c plan'+(v===best?' best':'')}>{v===best&&<span className="tag">Best value</span>}<h2 style={{color:col}}>{n}</h2><b>{fmt(v)}<small style={{fontSize:12,color:'var(--mut)',fontWeight:500}}> /mo</small></b><p>{desc}</p><p style={{marginTop:6,color:sv>0.005?V.green:V.mut,fontWeight:600}}>{sv>0.005?`Saves ${fmt(sv)} a month`:'Baseline'}</p></div>})}</div>
+  {r.curve&&<div className="c"><h2>Serverless or always-on servers?</h2><p className="sub">Serverless charges per request, so it wins at low traffic. Servers cost the same however busy they are.</p>
+   <Lines xLabel="Requests per month (millions)" xFmt={v=>v.toFixed(0)+'M'} series={[{id:'s1',name:'Serverless',color:V.blue,points:r.curve.serverless},{id:'s2',name:'Always-on servers',color:V.red,points:r.curve.provisioned,dash:'8 6'}]}/>
+   <p style={{fontSize:14,marginTop:8}}>At {(r.serverless.requests/1e6).toFixed(0)}M requests: serverless <b className="g">{fmt(r.serverless.serverless_cost)}</b>, servers <b className="r">{fmt(r.serverless.provisioned_cost)}</b>.{r.serverless.breakeven_requests&&` They meet near ${(r.serverless.breakeven_requests/1e6).toFixed(0)}M requests a month.`}</p></div>}
+  <div className="c" id="table"><h2>How each price was calculated</h2><p className="sub">Free allowance comes off first. You only pay for the billed amount.</p><div className="tw"><table><thead><tr><th>Item</th><th className="nr">Used</th><th className="nr">Free</th><th className="nr">Billed</th><th>Calculation</th><th className="nr">Cost</th></tr></thead><tbody>
+   {r.lines.map((l,i)=>{const cc=l.cost===0?V.green:l.cost/(r.total||1)>=.35?V.red:V.blue;return <tr key={i}><td><span className="dot" style={{background:CAT[l.category]}}/>{l.item}</td><td className="nr">{l.gross.toLocaleString()} {l.unit}</td><td className="nr" style={{color:l.free?V.green:'inherit'}}>{l.free.toLocaleString()}</td><td className="nr">{l.billed.toLocaleString()}</td><td style={{color:V.mut}}>{l.how}</td><td className="nr" style={{color:cc,fontWeight:700}}>{fmt(l.cost)}</td></tr>})}
+   <tr><td colSpan="5" style={{fontWeight:800,fontSize:15,borderBottom:0}}>Total per month</td><td className="nr b" style={{fontWeight:800,fontSize:15,borderBottom:0}}>{fmt(r.total)}</td></tr></tbody></table></div>
+   <p className="sub" style={{margin:'12px 0 0'}}><b className="g">Green</b> is free, <b className="b">blue</b> is a normal cost, <b className="r">red</b> is over a third of the bill. Rule: billed = used − free; cost = billed × rate.</p></div>
+  <div className="c"><h2>What we suggest</h2><ul>{r.recommendations.map((x,i)=><li key={i} style={{'--c':/save|cheaper/i.test(x)?V.green:/%.*bill|exceeds|keep it on-demand/i.test(x)?V.red:V.blue}}>{x}</li>)}</ul></div></>}
+  {opt.catalog&&<Catalog cat={opt.catalog}/>}
+ </main></div><footer>{r&&r.disclaimer} Rates as of {r&&r.as_of}.</footer></>}
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script></body></html>

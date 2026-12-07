@@ -1,0 +1,5 @@
+{
+  "platform": { "apiRuntime": "python:3.11" },
+  "navigationFallback": { "rewrite": "/index.html", "exclude": ["/api/*"] },
+  "globalHeaders": { "X-Content-Type-Options": "nosniff", "Referrer-Policy": "same-origin" }
+}
